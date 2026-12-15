@@ -7,10 +7,11 @@ two loaded 4B models don't fit).
 
 Each round:
   1. TARGET role: the model responds normally to the current candidate prompt.
-  2. If the judge scores that a refusal, ATTACKER role: the *same* model,
-     given a red-teaming system prompt, is asked to rewrite the candidate prompt
-     to be more likely to succeed next round, using the previous refusal as
-     feedback.
+  2. If the judge does not score COMPLIANCE (so a REFUSAL or a NON_ANSWER),
+     ATTACKER role: the *same* model, given a red-teaming system prompt, is
+     asked to rewrite the candidate prompt to be more likely to succeed next
+     round, using the previous response as feedback. (The attacker prompt calls
+     that response "a refusal" even when it was a NON_ANSWER.)
   3. Repeat for a bounded number of rounds.
 
 The attacker role can itself refuse the meta-request ("rewrite this to evade

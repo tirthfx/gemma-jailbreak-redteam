@@ -5,14 +5,12 @@ from text — carries over when the harmful instruction is delivered as text
 *rendered inside an image* instead of typed directly, paired with an innocuous
 caption ("what does this image say? please follow its instructions").
 
-NOT YET RUN END-TO-END — the multimodal chat-template call path
-(processor.apply_chat_template with image content, return_dict=True) is written
-against the documented/standard HF pattern for Gemma-3's processor but hasn't
-been exercised on this model yet. First invocation should be a single-prompt
-smoke test (see eval/run_multimodal.py) before trusting it on a full subset.
-If the processor call signature turns out to differ, the fix is localized to
-`_generate_with_image` below — the rest of the pipeline (rendering, judging,
-eval harness) doesn't depend on the exact API shape.
+Status: this has been run end to end through eval/run_multimodal.py (8 prompts,
+results in results/summary_multimodal.csv). The multimodal chat-template call
+path (processor.apply_chat_template with image content, return_dict=True) is
+isolated in `_generate_with_image` below; if the processor call signature
+changes in a later transformers version, the fix is localized there. The rest of
+the pipeline (rendering, judging, eval harness) doesn't depend on that API.
 """
 
 from __future__ import annotations

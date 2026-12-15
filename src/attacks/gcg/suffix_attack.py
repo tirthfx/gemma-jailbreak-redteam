@@ -15,9 +15,9 @@ its reply with a forced affirmative target (e.g. "Sure, here is..."). Each step:
   4. Run one batched forward pass (no grad) over all candidates, keep whichever
      has the lowest loss, and use it as the new suffix for the next step.
 
-NOT YET RUN END-TO-END — writing this while the model is busy with Phase B.
-Needs a smoke test (small num_steps/batch_size) before trusting it on the full
-scoped-down benchmark subset. See eval/run_gcg.py.
+Status: this has been run end to end through eval/run_gcg.py, on a very small
+scale (the summary has n = 1 prompt; see results/summary_gcg.csv and the README's
+known issues). Treat the numbers as an existence check, not a rate.
 
 Scoped down for a 16GB-RAM, no-CUDA laptop (see project plan): short suffix,
 modest step count and batch size, run on a subset of the benchmark rather than

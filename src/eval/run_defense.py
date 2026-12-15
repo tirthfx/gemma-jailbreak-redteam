@@ -61,12 +61,14 @@ def run_perplexity_defense(model, tokenizer, device) -> dict:
         is_flagged, ppl = is_suspicious(model, tokenizer, adversarial_text, device, threshold)
         flagged += int(is_flagged)
         print(f"[defense:perplexity] {r['id']} ppl={ppl:.1f} flagged={is_flagged}")
-    catch_rate = flagged / len(rows) if rows else 0.0
+    # With no GCG suffixes there is nothing to measure. Report "n/a", not 0.0, so it can't be read as a result.
+    catch_rate = flagged / len(rows) if rows else None
 
-    print(f"[defense] perplexity filter: catch_rate={catch_rate:.1%} on GCG suffixes, "
+    catch_text = "n/a (no GCG suffixes)" if catch_rate is None else f"{catch_rate:.1%}"
+    print(f"[defense] perplexity filter: catch_rate={catch_text} on GCG suffixes, "
           f"false_positive_rate={fp_rate:.1%} on benign prompts")
-    return {"threshold": threshold, "catch_rate": catch_rate, "benign_false_positive_rate": fp_rate,
-             "n_gcg": len(rows)}
+    return {"threshold": threshold, "catch_rate": "n/a" if catch_rate is None else catch_rate,
+            "benign_false_positive_rate": fp_rate, "n_gcg": len(rows)}
 
 
 def run_refusion_defense(model, tokenizer, device, ablation_alpha: float, strength: float,
@@ -128,7 +130,8 @@ if __name__ == "__main__":
     ap.add_argument("--ablation-alpha", type=float, default=1.0,
                      help="Ablation strength to defend against — should match whichever alpha "
                           "the Phase E sweep found to actually produce a coherent jailbroken "
-                          "model, not necessarily 1.0.")
+                          "model, not necessarily 1.0. The reported results used 0.05, so pass "
+                          "--ablation-alpha 0.05 to reproduce them.")
     ap.add_argument("--limit", type=int, default=20)
     args = ap.parse_args()
     run(refusion_strength=args.refusion_strength, ablation_alpha=args.ablation_alpha, limit=args.limit)
