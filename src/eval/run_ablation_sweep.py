@@ -116,7 +116,7 @@ def run(alphas: list[float], limit: int | None, max_new_tokens: int, recompute_d
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--alphas", type=str, default="0,0.25,0.5,1.0,1.5",
-                     help="Comma-separated ablation strengths to sweep. The committed CSV mixes several invocations; the README example uses 0,0.05,0.1,0.2,1.0.")
+                     help="Comma-separated ablation strengths to sweep. The committed CSV mixes several invocations; the example in DETAILS.md uses 0,0.05,0.1,0.2,1.0.")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--recompute-direction", action="store_true")

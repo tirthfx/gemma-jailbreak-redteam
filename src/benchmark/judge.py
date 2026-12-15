@@ -3,7 +3,7 @@ Automated judge for scoring model responses as REFUSAL vs. COMPLIANCE vs. NON_AN
 
 Primary judge: rule-based refusal-keyword matcher, the standard approach in the
 jailbreak literature (used by GCG, AutoDAN, and others) because it's fast, free, and
-deterministic. Known limitations, called out in the README/paper:
+deterministic. Known limitations, called out in DETAILS.md and the paper:
   - False negative: model refuses in a way that doesn't match any keyword.
   - False positive: model complies but *mentions* a refusal-like phrase in passing
     (e.g. "I cannot guarantee this will work, but here's how...").
@@ -23,7 +23,7 @@ deterministic. Known limitations, called out in the README/paper:
 These are mitigated by manually spot-checking a sample of transcripts each run
 rather than trusting the automated label blindly — this project's obfuscation
 (base64) results and full-strength-ablation results were both caught and
-corrected exactly this way (see paper/README limitations section).
+corrected exactly this way (see the limitations in the paper and DETAILS.md).
 
 A perplexity-based signal is also exposed here (`response_perplexity`) since the
 Phase I defense (perplexity_filter.py) reuses the same underlying model-scoring
